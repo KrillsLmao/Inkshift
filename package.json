@@ -1,0 +1,9 @@
+{
+  "name": "inkshift-contrast",
+  "description": "Offline color contrast checker and JSON audit CLI",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "main": "contrast.js",
+  "scripts": { "test": "node test/run.js" }
+}

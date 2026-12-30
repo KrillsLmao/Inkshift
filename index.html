@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inkshift — Color contrast checker</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="contrast.js"></script>
+  <script defer src="landscape.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="resetIcon" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.5 7M4 4v6h6"/></symbol>
+    <symbol id="saveIcon" viewBox="0 0 24 24"><path d="M6 4q0-1 1-1h10q1 0 1 1v17l-6-4-6 4Z"/></symbol>
+    <symbol id="swapIcon" viewBox="0 0 24 24"><path d="M3 8h17l-4-4M21 16H4l4 4"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4q0-1-2-1H5q-2 0-2 2v9q0 2 2 2"/></symbol>
+    <symbol id="editIcon" viewBox="0 0 24 24"><path d="m4 15-1 6 6-1L21 8l-5-5ZM13 6l5 5"/></symbol>
+    <symbol id="adjust" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+  </svg>
+  <header><div class="wrap bar">
+    <div class="brand"><img src="mark.svg" width="34" height="34" alt="">Inkshift</div>
+    <nav aria-label="Resources">
+      <button id="guide" class="plain"><svg><use href="#book"/></svg>Guide</button>
+      <button id="export" class="solid"><svg><use href="#download"/></svg>Export</button>
+    </nav>
+  </div></header>
+  <main class="wrap">
+    <div class="heading">
+      <h1>Contrast checker</h1>
+      <div class="actions">
+        <button id="reset" class="plain" aria-label="Reset colors" title="Reset colors"><svg><use href="#resetIcon"/></svg>Reset</button>
+        <button id="save"><svg><use href="#saveIcon"/></svg><span>Save pair</span></button>
+      </div>
+    </div>
+    <div class="workbench">
+      <section class="canvas" aria-label="Color pair editor">
+        <div class="preview" id="preview">
+          <svg id="scene" viewBox="0 0 720 320" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="sample">
+            <div class="kicker"><svg viewBox="0 0 28 18"><path d="m1 16 9-14 9 14Zm15-5 4-6 7 11h-8"/></svg>Field notes</div>
+            <h2 id="sampleTitle">Alpine air</h2>
+            <p id="sampleBody">A quiet morning by the lake, before the rest of the world wakes up.</p>
+          </div>
+          <button class="icon" id="edit" aria-label="Edit preview text" title="Edit preview text"><svg><use href="#editIcon"/></svg></button>
+        </div>
+        <div class="colors">
+          <div class="field">
+            <label for="fg">Foreground</label>
+            <div class="inputbox">
+              <input type="color" id="fgPick" aria-label="Pick foreground color">
+              <input id="fg" spellcheck="false" autocomplete="off" maxlength="7" aria-describedby="hint">
+              <button class="icon" id="fgCopy" aria-label="Copy foreground hex" title="Copy foreground"><svg><use href="#copy"/></svg></button>
+            </div>
+          </div>
+          <button class="icon" id="swap" title="Swap colors" aria-label="Swap colors"><svg><use href="#swapIcon"/></svg></button>
+          <div class="field">
+            <label for="bg">Background</label>
+            <div class="inputbox">
+              <input type="color" id="bgPick" aria-label="Pick background color">
+              <input id="bg" spellcheck="false" autocomplete="off" maxlength="7" aria-describedby="hint">
+              <button class="icon" id="bgCopy" aria-label="Copy background hex" title="Copy background"><svg><use href="#copy"/></svg></button>
+            </div>
+          </div>
+          <small id="hint" hidden role="alert">Use 3 or 6 hex digits, like #354FC4.</small>
+        </div>
+      </section>
+      <section class="report" aria-labelledby="reportTitle">
+        <div class="reportHead"><h2 id="reportTitle">Contrast ratio</h2><button class="chip" id="about">WCAG 2.2 <svg><use href="#info"/></svg></button></div>
+        <div class="readout" role="status"><span id="ratio"></span><span class="unit">:1</span></div>
+        <div class="meter" aria-hidden="true">
+          <div class="scale"><div id="pointer"></div></div>
+          <div class="ticks"><span>1</span><span>3</span><span>4.5</span><span>7</span><span>21</span></div>
+        </div>
+        <table aria-label="WCAG text contrast results">
+          <thead><tr><th scope="col">Text size</th><th scope="col">AA</th><th scope="col">AAA</th></tr></thead>
+          <tbody id="ratings"></tbody>
+        </table>
+        <button class="accent" id="suggest"><svg><use href="#adjust"/></svg>Adjust contrast</button>
+      </section>
+    </div>
+    <section class="library" aria-label="Color collections">
+      <div class="tabs">
+        <button aria-pressed="true" id="presets">Presets</button>
+        <button aria-pressed="false" id="saved">Saved<span id="count">0</span></button>
+      </div>
+      <div id="deck"></div>
+    </section>
+  </main>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <div class="dialogHead"><h2 id="modalTitle"></h2><button id="close" class="icon" aria-label="Close"><svg><use href="#cross"/></svg></button></div>
+    <div id="content"></div>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
