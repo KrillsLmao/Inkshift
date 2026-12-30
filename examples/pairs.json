@@ -1,0 +1,5 @@
+[
+  { "name": "Body", "foreground": "#24262E", "background": "#FFFFFF" },
+  { "name": "Title", "foreground": "#3652C0", "background": "#DEE6FF", "minimum": 3 },
+  { "name": "Muted caption", "foreground": "#999999", "background": "#FFFFFF" }
+]
